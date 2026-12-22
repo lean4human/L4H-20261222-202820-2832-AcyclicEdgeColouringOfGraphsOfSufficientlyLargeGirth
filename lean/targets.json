@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "19d185b68ec47f67108ffdbb570b39fd14d72933f193f74b6e2b1d46eba32acf",
-      "source": {
-        "revision": "c1a5411c22ed879a70c58bffb8a6036e6f7898c9",
-        "path": "README.md",
-        "sha256": "f3cbb20f7e6cc6f7fec0d93a2ffdab10e172cd476ab7307aaa2cce0946014ad5",
-        "authors": [
-          "Noga Alon",
-          "Benny Sudakov",
-          "Ayal Zaks"
-        ],
-        "locator": "Open Problem Garden 145, Discussion, sentence 4",
-        "prior_credit": "Noga Alon, Benny Sudakov and Ayal Zaks proved this case in Theorem 4 of Acyclic Edge Colorings of Graphs. The Garden cites their paper in the fourth sentence of the discussion."
-      },
       "reading": {
         "en": {
           "statement": "There exists an absolute constant $C>0$ such that every finite simple graph of maximum degree $\\Delta\\ge 2$ and girth at least $C\\Delta\\log\\Delta$ admits a proper edge colouring with at most $\\Delta+2$ colours in which every cycle uses at least three colours. Forests have infinite girth.",
@@ -37,7 +23,45 @@
           "title": "大围长图的无圈边着色上界",
           "value": "只要每个圈的长度都达到由最大度决定的下界，在最大度之外多给两种颜色，就足以让相邻边异色并排除所有双色圈。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The threshold includes equality. In a forest there is no cycle to check. The logarithmic condition is stated from degree two onwards. Graphs of maximum degree at most one consist of isolated vertices and disjoint edges and need at most one colour.",
+        "correspondence": {
+          "conclusion": "An acyclic edge colouring exists with at most two more colours than the maximum degree.",
+          "correspondence": "The constant precedes the graph quantifier. The length of each simple cycle is cast to a real number to compare it with the threshold. The colouring assigns values to unordered pairs. Only edges are tested, so values on nonedges are immaterial. Mapping cycle edges to colours and taking a finite set counts distinct colours.",
+          "definitions": "A proper colouring separates distinct edges incident to a common vertex. An acyclic colouring also uses at least three distinct colours on each simple cycle.",
+          "hypotheses": "The constant is uniform over all graphs and degrees. The logarithm is natural. The bound on girth means that every simple cycle has at least the specified length. The graph may be disconnected. Unused colours are allowed.",
+          "reviewer": "site-review-KpqgF4haFYd5q8B4SnhqSYKoAAsGGWGqgrtXxPFQdrQ",
+          "scope": "The fourth discussion sentence applies the preceding conjecture to graphs satisfying a girth hypothesis. Theorem 4 asserts existence of a single positive constant. Changing the base of the logarithm only rescales this constant.",
+          "source_statement": "There exists an absolute constant $C>0$ such that every finite simple graph of maximum degree $\\Delta\\ge 2$ and girth at least $C\\Delta\\log\\Delta$ admits a proper edge colouring with at most $\\Delta+2$ colours in which every cycle uses at least three colours. Forests have infinite girth."
+        },
+        "dependencies": "Mathlib finite simple graphs, walks, simple cycles, maximum degree and the real logarithm. The file defines acyclicEdgeColouring locally.",
+        "domains": "Finite simple undirected graphs of maximum degree at least two on an arbitrary finite vertex type. The constant is a positive real number.",
+        "evidence": {
+          "audit_sha256": "d2a56d25bc5845e1935004a7491ecabb09ccfc8917334871182959a0b0aed3ec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c4a95a163c8d38e774690cecdcbe8d0c072d233b9416f108c84a82b7e5743db"
+        },
+        "nonvacuity": "Paths with at least two edges have maximum degree two and satisfy the condition for every positive constant. Cycles of sufficiently large length also meet the bound at degree two.",
+        "preparer": "site-publication-c1a5411c22ed879a70c58bffb8a6036e6f7898c9",
+        "reviewer": "site-review-KpqgF4haFYd5q8B4SnhqSYKoAAsGGWGqgrtXxPFQdrQ",
+        "source_sha256": "f3cbb20f7e6cc6f7fec0d93a2ffdab10e172cd476ab7307aaa2cce0946014ad5",
+        "target_digest": "19d185b68ec47f67108ffdbb570b39fd14d72933f193f74b6e2b1d46eba32acf"
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Benny Sudakov",
+          "Ayal Zaks"
+        ],
+        "locator": "Open Problem Garden 145, Discussion, sentence 4",
+        "path": "README.md",
+        "prior_credit": "Noga Alon, Benny Sudakov and Ayal Zaks proved this case in Theorem 4 of Acyclic Edge Colorings of Graphs. The Garden cites their paper in the fourth sentence of the discussion.",
+        "revision": "c1a5411c22ed879a70c58bffb8a6036e6f7898c9",
+        "sha256": "f3cbb20f7e6cc6f7fec0d93a2ffdab10e172cd476ab7307aaa2cce0946014ad5"
+      },
+      "state": "ready",
+      "target_digest": "19d185b68ec47f67108ffdbb570b39fd14d72933f193f74b6e2b1d46eba32acf"
     }
   }
 }
