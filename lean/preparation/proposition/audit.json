@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At Delta=2 the threshold is C*2*log 2, with equality allowed in the length comparison; in forests no cycle violates the premise.",
+      "clause": "constant",
+      "conclusion": "The existential statement asks for a uniform sufficient high-girth threshold and an acyclic Delta+2 edge-coloring whenever that threshold holds.",
+      "definitions": "C is a real scalar with strict positivity; no integer restriction or choice depending on Delta is imposed, and the logarithm is the real natural logarithm.",
+      "dependencies": "The published argument starts from a proper Delta+1 coloring, randomly recolors edges with the new color and uses a local-lemma estimate; no such proof is presumed in the target.",
+      "hypotheses": "The condition 0<C is explicit. The graph quantifiers then carry degree at least two, so the logarithm is defined and positive at the allowed degrees.",
+      "nonvacuity": "ASZ Section 2 gives a concrete positive candidate 2000, and paths of length two have maximum degree two and satisfy the cycle condition, so the domain is nonempty.",
+      "quantifiers": "The existential quantification of C precedes the universal graph and degree quantifiers; the same real constant must work for every finite graph.",
+      "scope_and_credit": "This is ASZ Theorem 4 cited by Garden discussion sentence 4; credit the three authors for the proved restricted result rather than the general conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty vertex type maxDegree is zero. For a nonempty edgeless graph every edge condition is vacuous and the two-color codomain is nonempty.",
+      "clause": "graph",
+      "conclusion": "For each particular G a coloring is sought; it is allowed to depend on the graph and its own maximum degree.",
+      "definitions": "SimpleGraph is symmetric and loopless, and G.maxDegree in Finite.lean is the maximum of vertex degrees with zero as the default.",
+      "dependencies": "The checked Mathlib Finite and Paths modules provide maxDegree and the walk model; no theorem asserting the conjectural coloring exists is an additional premise.",
+      "hypotheses": "Fintype is the finite-graph premise; decidability is a technical instance available classically, and adds no restriction on finite simple graphs.",
+      "nonvacuity": "The three-vertex path has maximum degree two and no cycles, so the high-girth hypothesis can be satisfied regardless of the positive uniform constant.",
+      "quantifiers": "V ranges over a universe of all finite vertex types, with G arbitrary and its adjacency relation decidable; no fixed order or connectedness is imposed.",
+      "scope_and_credit": "Theorem 4 uses finite simple graphs as established in ASZ Introduction; the Garden discussion reports the theorem in this scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At Delta=2 the log factor is positive. At Delta=0 there are no edges; at Delta=1 the graph is a matching, so excluding these cases removes no nontrivial high-girth obligation.",
+      "clause": "degree",
+      "conclusion": "For every graph satisfying Delta≥2 and the cycle-length premise, the same Delta+2 color bound is demanded.",
+      "definitions": "G.maxDegree is the maximum of the natural-number vertex degrees, with 0 for an empty vertex type; casting later converts this number to real.",
+      "dependencies": "The hypothesis uses Mathlib SimpleGraph.maxDegree, not an auxiliary degree bound or unverified correspondence. The low-degree triviality is independent of Theorem 4.",
+      "hypotheses": "The explicit hypothesis 2≤G.maxDegree excludes the degrees 0 and 1, where the conjecture is trivial and log Delta needs no high-girth interpretation.",
+      "nonvacuity": "The finite three-vertex path has maximum degree two, no cycles, and a legitimate edge-coloring; this witnesses a nonempty allowed class even for large C.",
+      "quantifiers": "The degree lower bound applies separately to every universally quantified graph, not to the outer constant and not to the final color palette.",
+      "scope_and_credit": "Garden quotes the original C Delta log Delta statement, and ASZ Theorem 4 proof treats d large enough with the smaller degrees elementary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Forests have no IsCycle witness and hence satisfy this part vacuously while the separate properness condition still holds. A simple triangle is a valid IsCycle.",
+      "clause": "cycles",
+      "conclusion": "The antecedent checks the length of every valid cycle and the separate consequence requires at least three colors on every valid cycle.",
+      "definitions": "Mathlib Paths.lean 69-82 defines IsTrail by nodup edges, IsCircuit by nonnil closed trail, and IsCycle by nodup tail support in addition.",
+      "dependencies": "G.Walk uses actual graph adjacencies and p.edges lists its unordered edges; there is no externally assumed cycle enumeration or witness of the desired coloring.",
+      "hypotheses": "The IsCycle premise excludes empty walks, repeated-edge circuits and non-simple repetitions. It matches the finite simple-cycle scope rather than all closed walks.",
+      "nonvacuity": "A forest meets the length premise for any positive C; a cycle has a concrete edge-count comparison, so the premise can be checked rather than assumed from the desired coloring.",
+      "quantifiers": "Every simple closed cycle is universally quantified both in the high-girth antecedent and in the acyclic-coloring consequence.",
+      "scope_and_credit": "ASZ p.3 defines girth by minimum cycle length, which is equivalent to the all-cycles formulation including forests with no finite cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A forest satisfies the universal comparison even without a shortest cycle; equality of a numerical cycle length and the threshold is allowed by ≤.",
+      "clause": "length",
+      "conclusion": "The hypothesis holds exactly when all cycles meet the threshold, and under it the conclusion is the original acyclic Delta+2 coloring claim.",
+      "definitions": "Real.log is the natural logarithm, casts of maxDegree and p.length are real numbers, and p.length is the number of edges of the closed walk.",
+      "dependencies": "Mathlib Paths defines IsCycle, Walk.length counts its edges and Real.log supplies the displayed logarithm. No application of a girth theorem is demanded as an assumption.",
+      "hypotheses": "The inequality is assumed for every IsCycle rather than one selected cycle; together with Delta≥2 this expresses girth at least the displayed quantity.",
+      "nonvacuity": "A degree-two cycle of integer length large enough meets a fixed positive threshold, whereas any shorter cycle fails; compare the exact inequality at Delta=2.",
+      "quantifiers": "For each cycle in each eligible graph the same previously chosen C and the graph's maximum degree determine the lower bound on its walk length.",
+      "scope_and_credit": "ASZ manuscript p.3 defines girth as the minimum cycle length and states Theorem 4 with c Delta log Delta; Section 2 sets a sufficient constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For degree at least two the palette contains at least four values; a degree-two forest satisfies the girth premise and can be properly edge-colored.",
+      "clause": "colours",
+      "conclusion": "Existence of the function together with acyclicEdgeColouring says at most Delta+2 colors suffice simultaneously for all incidences and all simple cycles.",
+      "definitions": "Fin (G.maxDegree+2) is a palette with exactly that many labels; Sym2 V identifies unordered pairs, so colors agree when an edge is traversed backwards.",
+      "dependencies": "Fin, Sym2 and acyclicEdgeColouring give a total finite representation; neither a coloring already satisfying the conclusion nor an existence axiom is supplied.",
+      "hypotheses": "No surjectivity onto the palette is required. Values of f on nonedges and loops are irrelevant because both tests use actual graph edges.",
+      "nonvacuity": "For a cycle of length four, alternating two colors passes the incident-edge test but fails the three-color cycle condition; this shows the conclusion does constrain valid colorings.",
+      "quantifiers": "After the fixed C and each eligible graph, there exists an edge-color assignment with this graph's Delta+2 palette.",
+      "scope_and_credit": "This is the same Delta+2 conclusion as ASZ Theorem 4, applied only to the high-girth graph class reported in Garden sentence 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A matching of maximum degree one has no two distinct adjacent edges, so every one-color matching is proper; this is also the low-degree case used for the O(Delta) bound.",
+      "clause": "proper",
+      "conclusion": "The conclusion f s(u,v) ≠ f s(u,w) enforces every pair of distinct incident edges to have different colors.",
+      "definitions": "G.Adj u v and G.Adj u w identify actual edges; Sym2 gives an unordered-edge label, and v≠w ensures the edges are distinct.",
+      "dependencies": "SimpleGraph symmetry makes the choice of common endpoint valid for every incident pair, and no extra graph orientation or directed-edge condition is introduced.",
+      "hypotheses": "The adjacency hypotheses exclude nonedges and loops, while the inequality excludes comparing an edge with itself. There is no coloring-dependent premise besides the tested implication.",
+      "nonvacuity": "A two-edge path with both edges given the same color violates the displayed implication at its middle vertex; unequal colors satisfy it.",
+      "quantifiers": "All triples u,v,w of vertices are quantified; whenever both edges are incident to u and their other endpoints differ, their two colors must differ.",
+      "scope_and_credit": "The same properness predicate from ASZ Introduction is part of the Theorem 4 conclusion for high-girth graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a square with alternating colors a,b the card is two and the predicate fails. A triangle with three different colors has card three, so equality is included.",
+      "clause": "distinct",
+      "conclusion": "The bound 3 ≤ card means at least three distinct colors, equivalently no two-color cycle for a proper coloring, including cycles which use more than three.",
+      "definitions": "p.edges.map f lists each edge color along the walk and toFinset removes repetitions; card therefore counts the number of distinct colors exactly.",
+      "dependencies": "List.map and Finset.card are the only extra constructions; no fixed edge order or multiplicity choice can affect the set of colors.",
+      "hypotheses": "Proper coloring is independently conjoined. Since every simple cycle has at least three edges, it cannot be monochromatic under properness.",
+      "nonvacuity": "Alternating two colors on four edges violates this condition while satisfying properness, confirming that the second conjunct adds the intended mathematical restriction.",
+      "quantifiers": "The finite set of edge colors is formed for each cycle under the preceding universal quantifiers, and the lower bound three applies to that set.",
+      "scope_and_credit": "The no-two-color-cycle conclusion is the definition of acyclic proper coloring used in ASZ Theorem 4 and reported by the Garden.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c4a95a163c8d38e774690cecdcbe8d0c072d233b9416f108c84a82b7e5743db",
+  "repository": "lean4human/L4H-20261222-202820-2832-AcyclicEdgeColouringOfGraphsOfSufficientlyLargeGirth",
+  "reviewer_operation": "site-review-KpqgF4haFYd5q8B4SnhqSYKoAAsGGWGqgrtXxPFQdrQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The independently verified source clauses jointly cover the finite simple graph domain, all graph quantifiers, properness on distinct incident edges, the cardinality of distinct colors on every simple cycle, and the Delta+2 existential palette. The high-girth case additionally places the positive C outside all graphs, guards Delta≥2 and checks the length of every simple cycle; the uniform sufficient constant in ASZ Theorem 4 establishes this separate scope.",
+  "source_digest": "f3cbb20f7e6cc6f7fec0d93a2ffdab10e172cd476ab7307aaa2cce0946014ad5",
+  "target_id": "proposition"
+}
